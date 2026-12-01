@@ -19,5 +19,9 @@ jobs:
             - name: Install bats
               run: npm install -g bats@1.11.0
 
+            # Keep in sync with the version installed by src/lint-md/action.yml
+            - name: Install markdownlint-cli
+              run: npm install -g markdownlint-cli@0.46.0
+
             - name: Run tests
               run: bats --recursive tests/

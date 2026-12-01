@@ -68,7 +68,7 @@ git fetch -q origin main
 
 See `tests/test_helper.bash` for shared setup helpers (load it with `load '../test_helper'`), and the existing
 `tests/<action-name>/*.bats` files for examples. Run the suite locally with `bats --recursive tests/` (requires
-`bats-core`, e.g. `npm install -g bats`).
+`bats-core` and `markdownlint-cli`, e.g. `npm install -g bats markdownlint-cli`).
 
 ## Release procedure
 
