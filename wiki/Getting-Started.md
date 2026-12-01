@@ -241,9 +241,13 @@ Arguments:
 | `markdownlint-config-path` | Path to the markdownlint config file.                                                                 |    No    | `.github/markdownlint.json` |
 | `ignore-links`             | A comma-separated list of links which shall be ignored when checking for broken links.                |    No    |      `<empty-string>`       |
 | `ignore-paths`             | A comma-separated list of directories or files which shall be ignored when checking for broken links. |    No    |      `<empty-string>`       |
+| `throttle`                 | Milliseconds to wait between two requests to the same host when checking links.                       |    No    |            `100`            |
 
-For `ignore-links` and `ignore-paths`, refer to the
+For `ignore-links`, `ignore-paths`, and `throttle`, refer to the
 [Markup Link Checker (MLC) documentation](https://github.com/marketplace/actions/markup-link-checker-mlc#ci-pipeline).
+
+Hosts such as github.com sometimes reject a burst of link checks (e.g., with `429` or `503`). To avoid such flaky
+failures, requests to the same host are throttled by default. Increase `throttle` if this still happens.
 
 ### Wiki Publish
 

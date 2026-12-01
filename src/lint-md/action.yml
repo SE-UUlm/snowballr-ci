@@ -23,6 +23,12 @@ inputs:
         description: A comma-separated list of directories or files which shall be ignored when checking for broken links.
         required: false
         default: ""
+    throttle:
+        description: >-
+            Milliseconds to wait between two requests to the same host when checking links. Prevents hosts like
+            github.com from rejecting a burst of requests (e.g., with 429 or 503).
+        required: false
+        default: "100"
 
 runs:
     using: composite
@@ -75,3 +81,4 @@ runs:
               args: |
                   --ignore-links "https://github.com/${{ github.repository }}/releases/tag/*${{ inputs.ignore-links != '' && format(',{0}', inputs.ignore-links) || '' }}"
                   ${{ inputs.ignore-paths != '' && format('--ignore-path "{0}"', inputs.ignore-paths) || '' }}
+                  --throttle ${{ inputs.throttle }}
