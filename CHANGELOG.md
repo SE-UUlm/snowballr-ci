@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0] - 2026-12-01
+
+### Added
+
+- Add `throttle` parameter to `lint-md` action, which sets the delay between link checks to the same host
+  (100 ms by default) ([#35](https://github.com/SE-UUlm/snowballr-ci/issues/35)) (Felix Schlegel)
+
+### Fixed
+
+- Check github.com file links (`/blob/`) via raw.githubusercontent.com in `lint-md` action to prevent flaky `503`
+  errors ([#38](https://github.com/SE-UUlm/snowballr-ci/issues/38)) (Felix Schlegel)
+
 ## [1.2.0] - 2026-07-17
 
 ### Added
@@ -18,6 +30,8 @@
 ## [1.0.0] - 2025-12-04
 
 _:seedling: Initial release._
+
+[1.3.0]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.0
 
 [1.2.0]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.2.0
 
