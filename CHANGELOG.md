@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.1] - 2026-12-01
+
+_The `lint-md` action now lints Markdown files at every directory level, so it may report violations in files that
+were never linted before. Exclude files or directories from linting via a `.markdownlintignore` file._
+
+### Fixed
+
+- Lint Markdown files recursively in `lint-md` action instead of only one directory deep
+  ([#34](https://github.com/SE-UUlm/snowballr-ci/issues/34)) (Felix Schlegel)
+
 ## [1.3.0] - 2026-12-01
 
 ### Added
@@ -30,6 +40,8 @@
 ## [1.0.0] - 2025-12-04
 
 _:seedling: Initial release._
+
+[1.3.1]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.1
 
 [1.3.0]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.0
 
