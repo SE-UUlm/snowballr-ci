@@ -70,6 +70,8 @@ runs:
         # To verify whether the links are up-to-date, we replace them with links to the current branch
         # In case we change the path of a file we link to in a Markdown file, this would result in a broken link on this branch
         # If we wouldn't check this, the broken link would only be noticed on the source branch
+        # Additionally, GitHub file links (/blob/) are rewritten to raw.githubusercontent.com, because github.com
+        # intermittently answers requests from Actions runners to its file pages with 503
         - name: Replace GitHub URLs to the source branch with the current branch
           shell: bash
           run: node ${{ github.action_path }}/replace-github-urls.js ${{ github.repository }} ${{ inputs.source-branch }} ${{ steps.get_branch_name.outputs.branch_name }} ${{ github.workspace }}/README.md ${{ github.workspace }}/wiki/

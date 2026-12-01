@@ -1,6 +1,7 @@
 /**
  * Script to replace GitHub URLs pointing to a source branch with a specified target branch name
- * in all wiki files and the README.md file.
+ * in all wiki files and the README.md file. Afterwards, all GitHub file links (/blob/) are rewritten
+ * to raw.githubusercontent.com, so that the link check does not depend on github.com's file pages.
  *
  * Usage: node src/lint-md/replace-github-urls.js <owner/repo> <source-branch> <target-branch> <readme-path> <wiki-dir>
  */
@@ -96,6 +97,16 @@ async function processFile(filePath) {
         updatedContent = updatedContent.replace(
             treeRegex,
             `https://github.com/${repo}/tree/${targetBranch}/`
+        );
+
+        // Check file links of any repository via raw.githubusercontent.com: github.com intermittently answers
+        // requests from GitHub Actions runners to its /blob/ pages with 503. Missing files still return 404.
+        // Note that folders linked via /blob/ cannot be resolved this way; they have to be linked via /tree/.
+        const anyBlobRegex =
+            /https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)\/blob\//g;
+        updatedContent = updatedContent.replace(
+            anyBlobRegex,
+            "https://raw.githubusercontent.com/$1/$2/"
         );
 
         // If content was updated, write it back to file

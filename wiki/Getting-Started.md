@@ -249,6 +249,11 @@ For `ignore-links`, `ignore-paths`, and `throttle`, refer to the
 Hosts such as github.com sometimes reject a burst of link checks (e.g., with `429` or `503`). To avoid such flaky
 failures, requests to the same host are throttled by default. Increase `throttle` if this still happens.
 
+Links to files on GitHub (`https://github.com/<owner>/<repo>/blob/<ref>/<path>`) in the `README.md` and the `wiki`
+directory are checked via `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>`, because github.com
+intermittently rejects requests from GitHub Actions runners to its file pages. This only affects the check, not the
+files in your repository. Therefore, always link folders via `/tree/` instead of `/blob/`.
+
 ### Wiki Publish
 
 This action publishes the wiki directory to the GitHub Wiki. It automates the process of pushing updates to the wiki,
