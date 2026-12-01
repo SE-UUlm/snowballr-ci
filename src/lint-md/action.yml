@@ -44,7 +44,9 @@ runs:
 
         - name: Lint Markdown files
           shell: bash
-          run: npx markdownlint --config "${{ inputs.markdownlint-config-path }}" --ignore CHANGELOG.md **/*.md
+          env:
+              MARKDOWNLINT_CONFIG_PATH: ${{ inputs.markdownlint-config-path }}
+          run: bash ${{ github.action_path }}/lint_markdown.sh -c "$MARKDOWNLINT_CONFIG_PATH"
 
         # We use hallmark for linting the CHANGELOG because its format doesn't adhere to normal Markdown style rules
         - name: Lint CHANGELOG.md

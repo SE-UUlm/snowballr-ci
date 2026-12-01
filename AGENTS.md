@@ -35,7 +35,7 @@ and point to the canonical page.
 │   ├── ensure-linear-history/          # action.yml + shell helpers (ensure_*.sh)
 │   ├── ensure-conventional-commits/    # action.yml + ensure_conventional_commits.sh
 │   ├── ensure-conventional-branches/   # action.yml + ensure_conventional_branches.sh
-│   ├── lint-md/                        # action.yml + replace-github-urls.js
+│   ├── lint-md/                        # action.yml + lint_markdown.sh + replace-github-urls.js
 │   ├── teamscale-upload/               # action.yml + retrieve_last_commit.sh
 │   └── wiki-publish/                   # action.yml + add_auto_gen_wiki_hint.sh
 ├── .github/workflows/          # reusable workflows + this repo's own CI
@@ -49,7 +49,8 @@ and point to the canonical page.
 │   ├── test_helper.bash                # shared setup helpers (self-remote git repos, etc.)
 │   ├── ensure-linear-history/          # ensure_linear_history.bats + ensure_same_history.bats
 │   ├── ensure-conventional-commits/    # ensure_conventional_commits.bats
-│   └── ensure-conventional-branches/   # ensure_conventional_branches.bats
+│   ├── ensure-conventional-branches/   # ensure_conventional_branches.bats
+│   └── lint-md/                        # lint_markdown.bats (needs markdownlint-cli on the PATH)
 ├── wiki/                       # canonical documentation
 ├── images/                     # logo used in README
 ├── markdownlint.json
@@ -108,7 +109,8 @@ There is no local build for this repo. Validation happens via:
 - The reusable workflows / composite actions themselves running in consumer repos.
 - This repo's own CI (`wiki.yml` for markdown, `git_conventions.yml` for git conventions, `test.yml` for the
   bats suite in `tests/`).
-- Locally: `bats --recursive tests/` (requires `bats-core`, e.g. `npm install -g bats`) runs the same suite as
+- Locally: `bats --recursive tests/` (requires `bats-core` and `markdownlint-cli`, e.g.
+  `npm install -g bats markdownlint-cli`) runs the same suite as
   `test.yml`.
 - Releases: tag `v*.*.*` on `main` to trigger `release-ci.yml`, which runs `release.yml` and updates the
   major-version tag.
@@ -125,10 +127,11 @@ There is no local build for this repo. Validation happens via:
 
 - **Style:** Follow `markdownlint.json` for all wiki / README / CHANGELOG content.
 - **Shell scripts:** Keep them POSIX-friendly where possible; place them next to the consuming `action.yml`.
-- **Unit tests:** `src/*/*.sh` scripts that touch git history or plain string checks have `bats` tests under
-  `tests/<action-name>/` (mirroring `src/<action-name>/`, one `*.bats` file per script), with shared repo-setup
-  helpers in `tests/test_helper.bash`; run via `test.yml` on every PR. Scripts that mainly wrap third-party
-  actions (lint-md, wiki-publish, teamscale-upload) are still validated only by consumer repos' CI.
+- **Unit tests:** `src/*/*.sh` scripts that touch git history, plain string checks, or which files get linted
+  have `bats` tests under `tests/<action-name>/` (mirroring `src/<action-name>/`, one `*.bats` file per script),
+  with shared repo-setup helpers in `tests/test_helper.bash`; run via `test.yml` on every PR. Scripts that mainly
+  wrap third-party actions (wiki-publish, teamscale-upload, lint-md's link check) are still validated only by
+  consumer repos' CI.
 
 ## Issues
 

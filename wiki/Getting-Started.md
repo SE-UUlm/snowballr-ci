@@ -228,6 +228,13 @@ lint-md:
               ignore-paths: "src"
 ```
 
+All `*.md` files in the repository are linted recursively, except the top-level `CHANGELOG.md` (linted with
+[hallmark](https://github.com/vweevers/hallmark) instead) and files in hidden directories such as `.github/`.
+Generated directories that exist at lint time (e.g. `node_modules/` or test reports) are linted as well. To exclude
+files or directories from linting, list them in a
+[`.markdownlintignore`](https://github.com/igorshubovych/markdownlint-cli#ignoring-files) file in the repository root.
+`ignore-paths` only applies to the broken-link check.
+
 By default, `.github/markdownlint.json` is used. You can override the
 config file path via `markdownlint-config-path`. For more information, refer to the
 [Markdownlint documentation](https://github.com/DavidAnson/markdownlint#optionsconfig).
