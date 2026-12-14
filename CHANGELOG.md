@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2] - 2026-12-14
+
+### Fixed
+
+- Merge the released commit into the target branch via the GitHub API in `release` workflow, as the `v1` tag of
+  `devmasx/merge-branch` was removed ([#42](https://github.com/SE-UUlm/snowballr-ci/issues/42)) (Felix Schlegel)
+
 ## [1.3.1] - 2026-12-01
 
 _The `lint-md` action now lints Markdown files at every directory level, so it may report violations in files that
@@ -40,6 +47,8 @@ were never linted before. Exclude files or directories from linting via a `.mark
 ## [1.0.0] - 2025-12-04
 
 _:seedling: Initial release._
+
+[1.3.2]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.2
 
 [1.3.1]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.1
 
