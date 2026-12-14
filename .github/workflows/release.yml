@@ -67,12 +67,12 @@ jobs:
         permissions:
             contents: write
         steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7
-
-            - name: Merge current branch -> target branch
-              uses: devmasx/merge-branch@v1
-              with:
-                  type: now
-                  target_branch: ${{ inputs.target-branch }}
-                  github_token: ${{ secrets.GITHUB_TOKEN }}
+            - name: Merge released commit -> target branch
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  TARGET_BRANCH: ${{ inputs.target-branch }}
+              run: |
+                  gh api --method POST "repos/${GITHUB_REPOSITORY}/merges" \
+                      -f base="$TARGET_BRANCH" \
+                      -f head="$GITHUB_SHA" \
+                      -f commit_message="Merge ${GITHUB_REF_NAME} into ${TARGET_BRANCH}"
