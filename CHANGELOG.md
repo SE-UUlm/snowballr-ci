@@ -4,7 +4,8 @@
 
 ### Fixed
 
-- Replace removed `devmasx/merge-branch` action in `release` workflow ([#42](https://github.com/SE-UUlm/snowballr-ci/issues/42)) (Felix Schlegel)
+- Replace removed `devmasx/merge-branch` action in `release` workflow
+  ([#42](https://github.com/SE-UUlm/snowballr-ci/issues/42)) (Felix Schlegel)
 
 ## [1.3.1] - 2026-12-01
 
