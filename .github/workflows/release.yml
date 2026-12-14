@@ -67,8 +67,6 @@ jobs:
         permissions:
             contents: write
         steps:
-            # Uses GitHub's merge API directly instead of a third-party action, so the
-            # workflow does not break when such an action's tags change.
             - name: Merge released commit -> target branch
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
