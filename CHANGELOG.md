@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0] - 2026-12-15
+
+### Added
+
+- Add `footer-repository`, `footer-path` and `footer-ref` parameters to `wiki-publish` action, which publish a footer
+  fetched from another repository, so several wikis can share one footer
+  ([#45](https://github.com/SE-UUlm/snowballr-ci/issues/45)) (Felix Schlegel)
+
 ## [1.3.2] - 2026-12-14
 
 ### Fixed
@@ -47,6 +55,8 @@ were never linted before. Exclude files or directories from linting via a `.mark
 ## [1.0.0] - 2025-12-04
 
 _:seedling: Initial release._
+
+[1.4.0]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.4.0
 
 [1.3.2]: https://github.com/SE-UUlm/snowballr-ci/releases/tag/v1.3.2
 
