@@ -12,11 +12,12 @@ and point to the canonical page.
 
 - Organization: https://github.com/SE-UUlm
 - SnowballR (umbrella repo): https://github.com/SE-UUlm/snowballr
-- SnowballR API: https://github.com/SE-UUlm/snowballr-api
+- SnowballR API (archived, now part of the backend under `api/grpc`): https://github.com/SE-UUlm/snowballr-api
 - SnowballR Backend: https://github.com/SE-UUlm/snowballr-backend
 - SnowballR Frontend: https://github.com/SE-UUlm/snowballr-frontend
 - SnowballR CI: https://github.com/SE-UUlm/snowballr-ci
-- SnowballR Mock Backend: https://github.com/SE-UUlm/snowballr-mock-backend
+- SnowballR Mock Backend (archived, replaced by the real backend for development and E2E tests):
+  https://github.com/SE-UUlm/snowballr-mock-backend
 - SnowballR Backend (legacy): https://github.com/SE-UUlm/snowballr-backend-old
 
 ### Canonical documentation and what each covers
@@ -37,7 +38,7 @@ and point to the canonical page.
 │   ├── ensure-conventional-branches/   # action.yml + ensure_conventional_branches.sh
 │   ├── lint-md/                        # action.yml + lint_markdown.sh + replace-github-urls.js
 │   ├── teamscale-upload/               # action.yml + retrieve_last_commit.sh
-│   └── wiki-publish/                   # action.yml + add_auto_gen_wiki_hint.sh
+│   └── wiki-publish/                   # action.yml + add_auto_gen_wiki_hint.sh + fetch_footer.sh
 ├── .github/workflows/          # reusable workflows + this repo's own CI
 │   ├── docker.yml              # reusable: build + publish Docker image to ghcr.io
 │   ├── release.yml             # reusable: create GitHub release from CHANGELOG.md
@@ -50,7 +51,8 @@ and point to the canonical page.
 │   ├── ensure-linear-history/          # ensure_linear_history.bats + ensure_same_history.bats
 │   ├── ensure-conventional-commits/    # ensure_conventional_commits.bats
 │   ├── ensure-conventional-branches/   # ensure_conventional_branches.bats
-│   └── lint-md/                        # lint_markdown.bats (needs markdownlint-cli on the PATH)
+│   ├── lint-md/                        # lint_markdown.bats (needs markdownlint-cli on the PATH)
+│   └── wiki-publish/                   # fetch_footer.bats (stubs the gh CLI)
 ├── wiki/                       # canonical documentation
 ├── images/                     # logo used in README
 ├── markdownlint.json
@@ -72,7 +74,7 @@ and point to the canonical page.
 | Action: ensure conventional commits       | src/ensure-conventional-commits/action.yml             | Checks every commit subject against the Conventional Commits spec.                                 |
 | Action: ensure conventional branches      | src/ensure-conventional-branches/action.yml            | Checks branch name against `<type>/<issue-number>-<slug>`; default ignore for releases/dependabot. |
 | Action: markdown lint + link check        | src/lint-md/action.yml                                 | Wraps `markdownlint-cli` + `markup-link-checker`; ignore-paths/links inputs.                       |
-| Action: publish wiki/ to GitHub Wiki      | src/wiki-publish/action.yml                            | Expects a `wiki/` dir in the repo; adds an auto-generated hint.                                    |
+| Action: publish wiki/ to GitHub Wiki      | src/wiki-publish/action.yml                            | Expects a `wiki/` dir; adds a generated hint; can fetch a shared footer (`footer-repository`).     |
 | Action: upload coverage to Teamscale      | src/teamscale-upload/action.yml                        | Defaults for SnowballR Teamscale; required: `project`, `access-key`, `format`, `files`.            |
 | Tests for the shell scripts               | tests/<action-name>/*.bats                             | bats, mirrors src/ layout; git-history tests use a self-remote (`git remote add origin .`).        |
 | Release procedure (canonical)             | https://github.com/SE-UUlm/snowballr/wiki/Contributing | Single source of truth for SnowballR releases.                                                     |
@@ -130,16 +132,8 @@ There is no local build for this repo. Validation happens via:
 - **Unit tests:** `src/*/*.sh` scripts that touch git history, plain string checks, or which files get linted
   have `bats` tests under `tests/<action-name>/` (mirroring `src/<action-name>/`, one `*.bats` file per script),
   with shared repo-setup helpers in `tests/test_helper.bash`; run via `test.yml` on every PR. Scripts that mainly
-  wrap third-party actions (wiki-publish, teamscale-upload, lint-md's link check) are still validated only by
-  consumer repos' CI.
-
-## Issues
-
-- Use `.github/ISSUE_TEMPLATE` (when present) to pick the right template.
-
-## PRs
-
-- Use `.github/pull_request_template.md` (when present) for required sections.
+  wrap third-party actions (wiki-publish's publish step, teamscale-upload, lint-md's link check) are still
+  validated only by consumer repos' CI.
 
 ## Git and CI conventions
 
@@ -149,8 +143,6 @@ There is no local build for this repo. Validation happens via:
   own actions).
 - Releases tag `v*.*.*` on `main`; the major-version-only tag is updated automatically (`release-ci.yml`).
 
-## Conventional commits
+## Issues, PRs and commits
 
-Commit messages follow Conventional Commits with a short type prefix and optional scope. Common types in this
-repo include: feat, fix, refactor, docs, chore, ci. Use lowercase types and keep the subject imperative and
-concise.
+Follow the [contribution workflow and conventions](https://github.com/SE-UUlm/snowballr/wiki/Contributing#contribution-workflow--conventions).
