@@ -288,9 +288,27 @@ publish-wiki:
 This action expects a `wiki` directory in the root of the repository containing the markdown files to be published to
 the GitHub Wiki.
 
+Several wikis can share one footer: keep the footer in one repository and set `footer-repository` in the others. The
+action then fetches the footer via the GitHub API and publishes it as `wiki/_Footer.md`, replacing the wiki's own
+footer if there is one:
+
+```yaml
+- name: Publish Wiki
+  uses: SE-UUlm/snowballr-ci/src/wiki-publish@v1
+  with:
+      footer-repository: SE-UUlm/snowballr
+```
+
+The footer is fetched only when the wiki is published, so a change to the shared footer shows up in the other wikis
+with their next publish. To publish it right away, run their wiki workflows manually (`workflow_dispatch`).
+
 Arguments:
 
-_None at the moment._
+| Argument            | Description                                                                        | Required |      Default      |
+| ------------------- | ---------------------------------------------------------------------------------- | :------: | :---------------: |
+| `footer-repository` | The repository (`<owner>/<repo>`) to fetch the footer from. If empty, no fetching. |    No    |       `""`        |
+| `footer-path`       | The path of the footer in the footer repository.                                   |    No    | `wiki/_Footer.md` |
+| `footer-ref`        | The branch, tag or commit to fetch the footer from. If empty, the default branch.  |    No    |       `""`        |
 
 ### Teamscale Upload
 

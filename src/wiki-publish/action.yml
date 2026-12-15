@@ -1,9 +1,38 @@
 name: Publish Wiki
 description: Publishes the Wiki
 
+inputs:
+    footer-repository:
+        description: >-
+            Repository (<owner>/<repo>) to fetch the wiki footer from, so several wikis can share one footer. The
+            fetched footer replaces wiki/_Footer.md. If empty, the wiki's own footer is published.
+        required: false
+        default: ""
+    footer-path:
+        description: Path of the footer in the footer repository.
+        required: false
+        default: "wiki/_Footer.md"
+    footer-ref:
+        description: Branch, tag or commit of the footer repository to fetch the footer from. If empty, its default branch.
+        required: false
+        default: ""
+
 runs:
     using: composite
     steps:
+        - name: Fetch shared footer
+          if: inputs.footer-repository != ''
+          shell: bash
+          env:
+              GH_TOKEN: ${{ github.token }}
+              FOOTER_REPOSITORY: ${{ inputs.footer-repository }}
+              FOOTER_PATH: ${{ inputs.footer-path }}
+              FOOTER_REF: ${{ inputs.footer-ref }}
+          run: |
+              args=(-r "$FOOTER_REPOSITORY" -p "$FOOTER_PATH")
+              if [ -n "$FOOTER_REF" ]; then args+=(-f "$FOOTER_REF"); fi
+              bash ${{ github.action_path }}/fetch_footer.sh "${args[@]}"
+
         - name: Add auto-generated hint to Wiki Markdown files
           shell: bash
           run: bash ${{ github.action_path }}/add_auto_gen_wiki_hint.sh
