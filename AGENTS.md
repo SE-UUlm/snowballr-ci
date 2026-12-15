@@ -10,7 +10,14 @@ and point to the canonical page.
 
 ### SnowballR repositories
 
-The sibling repositories are at <https://github.com/SE-UUlm>.
+- Organization: https://github.com/SE-UUlm
+- SnowballR (umbrella repo): https://github.com/SE-UUlm/snowballr
+- SnowballR API (archived, now part of the backend under `api/grpc`): https://github.com/SE-UUlm/snowballr-api
+- SnowballR Backend: https://github.com/SE-UUlm/snowballr-backend
+- SnowballR Frontend: https://github.com/SE-UUlm/snowballr-frontend
+- SnowballR CI: https://github.com/SE-UUlm/snowballr-ci
+- SnowballR Mock Backend: https://github.com/SE-UUlm/snowballr-mock-backend
+- SnowballR Backend (legacy): https://github.com/SE-UUlm/snowballr-backend-old
 
 ### Canonical documentation and what each covers
 
